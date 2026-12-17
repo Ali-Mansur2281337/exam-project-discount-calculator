@@ -21,9 +21,7 @@ class DiscountService:
         strategy = CUSTOMER_STRATEGIES[order.customer_type]
         base_discount = strategy.calculate_discount(order)
         promo_bonus = calculate_promo_bonus(order)
-        holiday_bonus = (
-            order.order_amount * HOLIDAY_BONUS_RATE if order.is_holiday else 0.0
-        )
+        holiday_bonus = order.order_amount * HOLIDAY_BONUS_RATE if order.is_holiday else 0.0
 
         total_discount = base_discount + promo_bonus + holiday_bonus
         max_discount = order.order_amount * MAX_DISCOUNT_RATIO
