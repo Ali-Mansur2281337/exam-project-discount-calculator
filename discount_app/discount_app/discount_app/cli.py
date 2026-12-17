@@ -29,9 +29,7 @@ def run_cli() -> None:
         customer_type = parse_customer_type(
             input("Customer type (standard/vip/student/corporate): ")
         )
-        promo_code = parse_promo_code(
-            input("Promo code (SAVE10/FLAT500/MEGA25/WELCOME/NONE): ")
-        )
+        promo_code = parse_promo_code(input("Promo code (SAVE10/FLAT500/MEGA25/WELCOME/NONE): "))
         items_count = int(input("Items count: "))
         is_holiday = parse_bool_flag(input("Is holiday? (y/n): "))
 

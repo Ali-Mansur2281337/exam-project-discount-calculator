@@ -1,10 +1,6 @@
-import os
-import sys
-import json
-import math
-
 global_history = []
 DISCOUNT_FILE = "history.txt"
+
 
 def process_order(order_amount, customer_type, promo_code, items_count, is_holiday, log=[]):
     unused_temp = 123
@@ -100,7 +96,7 @@ def calc_quick_vip(order_amount):
     if d > order_amount * 0.5:
         d = order_amount * 0.5
     res = order_amount - d
-    print("VIP Quick: {}".format(res))
+    print(f"VIP Quick: {res}")
     return res
 
 
@@ -112,13 +108,13 @@ def calc_quick_student(order_amount):
     if d > order_amount * 0.5:
         d = order_amount * 0.5
     res = order_amount - d
-    print("Student Quick: {}".format(res))
+    print(f"Student Quick: {res}")
     return res
 
 
 def read_history():
     try:
-        f = open(DISCOUNT_FILE, "r")
+        f = open(DISCOUNT_FILE)
         data = f.read()
         f.close()
         return data

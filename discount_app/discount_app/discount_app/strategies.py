@@ -44,20 +44,14 @@ class VipCustomerStrategy(CustomerDiscountStrategy):
 
 class StudentCustomerStrategy(CustomerDiscountStrategy):
     def calculate_discount(self, order: OrderInput) -> float:
-        rate = (
-            STUDENT_HIGH_RATE
-            if order.order_amount > STUDENT_THRESHOLD
-            else STUDENT_LOW_RATE
-        )
+        rate = STUDENT_HIGH_RATE if order.order_amount > STUDENT_THRESHOLD else STUDENT_LOW_RATE
         return order.order_amount * rate
 
 
 class CorporateCustomerStrategy(CustomerDiscountStrategy):
     def calculate_discount(self, order: OrderInput) -> float:
         rate = (
-            CORPORATE_HIGH_RATE
-            if order.items_count >= CORPORATE_MIN_ITEMS
-            else CORPORATE_LOW_RATE
+            CORPORATE_HIGH_RATE if order.items_count >= CORPORATE_MIN_ITEMS else CORPORATE_LOW_RATE
         )
         return order.order_amount * rate
 

@@ -6,7 +6,6 @@ if str(INNER_PKG_DIR) not in sys.path:
     sys.path.insert(0, str(INNER_PKG_DIR))
 
 import pytest
-
 from discount_app.models import CustomerType, OrderInput, PromoCode
 from discount_app.service import DiscountService
 from discount_app.storage import HistoryStorage
@@ -92,7 +91,6 @@ def test_max_discount_cap_50_percent() -> None:
     result = service.calculate(order)
     assert result.discount_amount == pytest.approx(300.0)
     assert result.final_price == pytest.approx(700.0)
-
 
 
 @pytest.mark.parametrize("bad_amount", [0.0, -100.0])
